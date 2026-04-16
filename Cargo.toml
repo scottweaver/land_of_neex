@@ -1,0 +1,62 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wox-install",
+    "crates/wox-archive",
+    "crates/wox-map",
+    "crates/wox-sprite",
+    "crates/wox-text",
+    "crates/neex-assets",
+    "crates/neex-world",
+    "crates/neex-render",
+    "crates/neex-input",
+    "crates/neex-engine",
+    "app/neex-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/scottweaver/land_of_neex"
+authors = ["Scott Weaver <scott.t.weaver@gmail.com>"]
+
+[workspace.dependencies]
+# Bevy pinned to caret 0.18 per D-02, FND-07, Pitfall 6 (version churn).
+# Upgrade cadence: milestone boundaries only.
+bevy = { version = "0.18", default-features = false, features = [
+    "bevy_asset",
+    "bevy_core_pipeline",
+    "bevy_render",
+    "bevy_sprite",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_winit",
+    "bevy_window",
+    "x11",
+    "wayland",
+    "multi_threaded",
+    "tonemapping_luts",
+] }
+
+# Format + runtime support libraries (placeholder entries; crates that need them
+# will opt in via `dep.workspace = true`. Phase 1 stubs do not pull these in.)
+binrw = "0.15"
+bytes = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+directories = "5"
+walkdir = "2"
+
+[profile.dev]
+# Bevy's recommended dev profile tweak: optimize dependencies even in dev to
+# keep iteration latency low. Zero risk in v1.
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
