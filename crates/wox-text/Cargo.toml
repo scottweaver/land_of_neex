@@ -1,0 +1,11 @@
+[package]
+name = "wox-text"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Decode WoX text table format into UTF-8 strings — Bevy-free."
+
+[dependencies]

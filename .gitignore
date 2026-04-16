@@ -1,0 +1,33 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Developer's local WoX install (never commit game data — copyright + Pitfall 11)
+/WoX/
+
+# WoX asset bytes — defense-in-depth (FND-06 CI grep is the authoritative gate)
+**/*.CC
+**/*.cc
+**/MAZE*
+**/*.TIL
+**/*.til
+**/*.PAL
+**/*.pal
+
+# User-provided runtime config (may contain install paths or private overrides)
+/config.toml
+
+# IDE / editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Debug / profiling output
+perf.data*
+flamegraph.svg
+*.profraw

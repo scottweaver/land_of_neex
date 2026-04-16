@@ -1,0 +1,12 @@
+[package]
+name = "neex-world"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Bevy ECS plugin: MapRoot + 256 Tile entities, Player, Facing, tile-grid movement."
+
+[dependencies]
+bevy = { workspace = true }

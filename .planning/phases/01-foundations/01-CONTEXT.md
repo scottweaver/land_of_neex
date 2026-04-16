@@ -41,7 +41,7 @@ The phase boundary is FIXED. New capabilities belong in other phases.
 
 ### Toolchain + Dev Ergonomics
 
-- **D-11:** Commit `rust-toolchain.toml` pinning **exact stable 1.83.0** (comfortable floor above Bevy 0.18's ~1.82 MSRV per `STACK.md §Rust`). Local and CI use the same compiler. Bump cadence = milestone boundaries, alongside Bevy bumps.
+- **D-11:** Commit `rust-toolchain.toml` pinning **exact stable 1.89.0** — the real MSRV of Bevy 0.18.1 (and its transitive deps: `bevy_ecs` 0.18.1 → 1.89, `wgpu` 27 → 1.88, `image` 0.25.10 → 1.88). Bevy itself uses `edition = "2024"` internally, so 1.85 is the *edition* floor but 1.89 is the *Cargo MSRV* floor. The "~1.82 MSRV" figure in early `STACK.md §Rust` was stale research. Our workspace stays on edition 2021 (D-03), but the compiler floor is dictated by Bevy's advertised `rust-version`. Local and CI use the same compiler; bump cadence = milestone boundaries, alongside Bevy bumps.
 - **D-12:** Commit `.cargo/config.toml` setting `rustflags = ["-C", "link-arg=-fuse-ld=mold"]` under `[target.x86_64-unknown-linux-gnu]`. Assumes mold installed; README documents install instructions + fallback for contributors without mold. Ships fast local builds as the default experience.
 - **D-13:** Bevy `dynamic_linking` is exposed as an **opt-in Cargo feature on `neex-app`**: `dev-fast = ["bevy/dynamic_linking"]`. Default `cargo run` is static; fast iteration is `cargo run --features dev-fast`. Zero risk of accidentally shipping a dynamic-linked release (matches `STACK.md` "Never ship dynamic-linked").
 - **D-14:** `cargo-nextest` is **NOT** wired into Phase 1 CI. Stock `cargo test` is enough while every crate is a stub. Nextest earns its place post-Phase 3 when test count grows. README lists it as an optional developer convenience.
@@ -83,7 +83,7 @@ None — no pending todos matched Phase 1 scope.
 ### Phase-specific research (mandatory)
 
 - `.planning/research/SUMMARY.md` — Consolidated research findings; Phase 1 section discusses Bevy pin, workspace split, CI guardrails, legal policy.
-- `.planning/research/STACK.md` — Bevy 0.18 rationale, MSRV floor (Rust 1.83), mold linker recommendation, `dynamic_linking` dev-only guidance, cargo-nextest deferred note, `directories`/`walkdir`/`thiserror`/`anyhow`/`bytes`/`tracing`/`serde`/`toml` picks (most not Phase 1 but workspace deps table seeds from here).
+- `.planning/research/STACK.md` — Bevy 0.18 rationale, MSRV floor (Rust 1.85 — Bevy's internal edition-2024 raises the floor above the "1.82" figure captured in early research), mold linker recommendation, `dynamic_linking` dev-only guidance, cargo-nextest deferred note, `directories`/`walkdir`/`thiserror`/`anyhow`/`bytes`/`tracing`/`serde`/`toml` picks (most not Phase 1 but workspace deps table seeds from here).
 - `.planning/research/ARCHITECTURE.md` — §Recommended Project Structure (workspace layout), §Component Responsibilities (per-crate purpose = stub context), §Modding Seam (why format crates must have zero Bevy dep).
 - `.planning/research/PITFALLS.md` — Pitfalls 1 (GPL contamination → PROVENANCE + CONTRIBUTING), 2 (case-sensitivity → Phase 2 but noted here), 5 (Bevy churn → BEVY_VERSION_NOTES), 11 (committed assets → .gitignore + CI grep), 12 (milestone cheats → exit-gate framing for Phase 9).
 - `.planning/research/FEATURES.md` — Feature list confirming first-person-v1 scope (informs crate responsibility framing).

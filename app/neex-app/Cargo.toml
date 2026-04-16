@@ -1,0 +1,23 @@
+[package]
+name = "neex-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Land of Neex binary — thin main() wiring DefaultPlugins + future NeexEnginePlugins."
+
+[[bin]]
+name = "neex-app"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { workspace = true }
+
+[features]
+# Opt-in fast rebuilds via Bevy dynamic_linking (per D-13, STACK.md §Dev Tools).
+# Enable with: cargo run -p neex-app --features dev-fast
+# Default cargo run/build is STATIC — never ship dynamic-linked.
+default = []
+dev-fast = ["bevy/dynamic_linking"]
