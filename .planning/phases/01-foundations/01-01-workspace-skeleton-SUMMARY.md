@@ -7,7 +7,7 @@ dependency_graph:
   requires: []
   provides:
     - Cargo workspace with 11 crates (resolver=2, Bevy 0.18 caret-pinned)
-    - rust-toolchain.toml pinning Rust 1.85.0
+    - rust-toolchain.toml pinning Rust 1.89.0
     - .cargo/config.toml with mold linker
     - .gitignore asset safety set
     - MIT OR Apache-2.0 dual license
@@ -18,7 +18,7 @@ dependency_graph:
 tech_stack:
   added:
     - "Bevy 0.18 (caret pin, workspace dep)"
-    - "Rust 1.85.0 (pinned via rust-toolchain.toml)"
+    - "Rust 1.89.0 (pinned via rust-toolchain.toml)"
     - "mold linker (via .cargo/config.toml, x86_64-unknown-linux-gnu only)"
   patterns:
     - "Workspace shared-deps pattern (D-02): bevy = { workspace = true } in member crates"
@@ -62,7 +62,7 @@ decisions:
   - "D-03: resolver=2 (edition 2021), edition-2024 deferred post-v1"
   - "D-04: pub fn placeholder() + one trivial test per crate stub"
   - "D-05: neex-app additionally boots Bevy 0.18 empty window (FND-01)"
-  - "D-11: rust-toolchain.toml pinning stable 1.85.0"
+  - "D-11: rust-toolchain.toml pinning stable 1.89.0"
   - "D-12: .cargo/config.toml with mold linker under x86_64-unknown-linux-gnu"
   - "D-13: dev-fast = [bevy/dynamic_linking] opt-in on neex-app; default is static"
   - "D-15: MIT OR Apache-2.0 dual license, LICENSE-MIT + LICENSE-APACHE at repo root"
@@ -78,7 +78,7 @@ metrics:
 
 # Phase 1 Plan 01: Workspace Skeleton Summary
 
-**One-liner:** Cargo workspace with 11 crates, Bevy 0.18 caret-pinned, Rust 1.85.0 toolchain, mold linker, dual license, and neex-app Bevy empty-window binary for FND-01.
+**One-liner:** Cargo workspace with 11 crates, Bevy 0.18 caret-pinned, Rust 1.89.0 toolchain, mold linker, dual license, and neex-app Bevy empty-window binary for FND-01.
 
 ## What Was Built
 
@@ -87,7 +87,7 @@ metrics:
 Six workspace-root files created:
 
 - **`Cargo.toml`**: Workspace manifest with `resolver = "2"`, all 11 member paths, `[workspace.package]` table with version/edition/license/author, `[workspace.dependencies]` seeding `bevy = { version = "0.18", default-features = false, features = [...] }` and 10 format/runtime support libraries, and Bevy-recommended dev profile tweaks.
-- **`rust-toolchain.toml`**: Pinned to `channel = "1.85.0"` with `rustfmt` and `clippy` components.
+- **`rust-toolchain.toml`**: Pinned to `channel = "1.89.0"` with `rustfmt` and `clippy` components.
 - **`.cargo/config.toml`**: `rustflags = ["-C", "link-arg=-fuse-ld=mold"]` under `[target.x86_64-unknown-linux-gnu]` with README.md reference comment.
 - **`.gitignore`**: Full safety set including `/target/`, `/WoX/`, `**/*.CC`, `**/MAZE*`, `**/*.TIL`, `**/*.PAL`, `/config.toml`, IDE and OS patterns.
 - **`LICENSE-MIT`**: Standard MIT license, copyright 2026 Scott Weaver.
@@ -160,17 +160,19 @@ D-01, D-02, D-03, D-04, D-05, D-11, D-12, D-13, D-15, D-16 — all applied as sp
 
 ## Deviations from Plan
 
-### Toolchain Pin Raised 1.83.0 → 1.85.0 (post-checkpoint fix)
+### Toolchain Pin Raised 1.83.0 → 1.89.0 (post-checkpoint fix)
 
-**Found during:** Task 4 human verification — `cargo run -p neex-app` failed with `feature \`edition2024\` is required`.
+**Found during:** Task 4 human verification. Two cascading failures surfaced real vs. recorded MSRV:
+1. `cargo run -p neex-app` on 1.83.0 → `error: feature \`edition2024\` is required` (Bevy 0.18 internally uses edition 2024, which needs Rust 1.85+).
+2. Retry on 1.85.0 → Cargo `rust-version` check failed: `bevy@0.18.1 requires rustc 1.89.0`, `bevy_ecs@0.18.1 requires rustc 1.89.0`, `wgpu@27.0.1 requires rustc 1.88`, `image@0.25.10 requires rustc 1.88`.
 
-**Root cause:** Bevy 0.18 itself is written with `edition = "2024"` internally (independent of our workspace's `edition = "2021"` in D-03). Edition 2024 requires Rust 1.85+. The "~1.82 MSRV" figure recorded in early `.planning/research/STACK.md §Rust` was stale research, so D-11's "comfortable floor" of 1.83.0 wasn't actually above Bevy 0.18's real floor.
+**Root cause:** D-11's "comfortable floor of 1.83.0" was based on a stale "~1.82 MSRV" note in early `.planning/research/STACK.md §Rust`. Bevy 0.18.1's actual published `rust-version` is **1.89.0**, driven by Bevy itself plus transitive deps (`wgpu` 27 → 1.88, `image` 0.25.10 → 1.88). Edition-2024 sets the *language* floor at 1.85; the *Cargo MSRV* floor is higher.
 
 **Fix (committed in the same 01-01 plan before the worktree merges):**
-- `rust-toolchain.toml`: `channel = "1.83.0"` → `"1.85.0"`
-- `Cargo.toml` `[workspace.package]`: `rust-version = "1.83"` → `"1.85"`
-- `01-CONTEXT.md` D-11: rationale rewritten to cite Bevy's internal edition-2024 floor
-- `.planning/research/STACK.md §Rust`: MSRV row corrected
+- `rust-toolchain.toml`: `channel = "1.83.0"` → `"1.89.0"`
+- `Cargo.toml` `[workspace.package]`: `rust-version = "1.83"` → `"1.89"`
+- `01-CONTEXT.md` D-11: rationale rewritten to cite Bevy 0.18.1's advertised MSRV plus transitive floors, with edition-2024 noted as the distinct *language* floor
+- `.planning/research/STACK.md §Rust`: MSRV row corrected to 1.89+
 - `01-01-workspace-skeleton-PLAN.md`: all `1.83.0` / `1.83` references updated (acceptance criteria, verify commands, expected `rustc --version` stamp)
 
 **Follow-ups (post-merge housekeeping — tracked as a phase-level deviation, not blocking Wave 2 execution):**
@@ -178,7 +180,9 @@ D-01, D-02, D-03, D-04, D-05, D-11, D-12, D-13, D-15, D-16 — all applied as sp
 - `01-03-ci-pipeline-PLAN.md` CI template still references `1.83.0` — patch before Wave 2 executor runs
 - `ROADMAP.md`, `.planning/research/SUMMARY.md`, `01-DISCUSSION-LOG.md` footnotes — opportunistic updates
 
-**Risk:** Low. 1.85.0 is a strict superset of 1.83.0 for our code; no other part of the stack sits between them (rhai MSRV 1.66 is well below both). The `rust-version` field advertises the new floor to `cargo` and to future contributors.
+**Risk:** Low. 1.89.0 is a strict superset of 1.83.0 for our code (no part of our own stack pins anything stricter). The `rust-version` field advertises the new floor to `cargo` and future contributors.
+
+**Lesson:** Research MSRV floors should be verified against the pin's *current* release — `cargo add bevy@0.18` then `cargo check` would have surfaced 1.89 before plan commit. Fold this into future phase research.
 
 ### Agent Environment Limitation
 
