@@ -14,7 +14,7 @@
 
 | Technology | Version | Purpose | Why Recommended |
 |------------|---------|---------|-----------------|
-| **Rust** | 1.83+ (stable, edition 2021) | Host language | Already decided. Edition 2024 is available but Bevy 0.18 tooling still targets 2021; track but don't migrate in v1. MSRV is gated by Bevy (currently ~1.82) and `rhai` (1.66) — Rust 1.83 is a comfortable floor. |
+| **Rust** | 1.85+ (stable, workspace stays on edition 2021) | Host language | Bevy 0.18 **internally** uses `edition = "2024"`, so the compiler floor is 1.85 even though our workspace stays on edition 2021 in v1. MSRV is gated by Bevy — `rhai` (1.66) is well below floor. Pin via `rust-toolchain.toml` (see Phase 1 D-11) so local and CI match. Edition-2024 migration of our own crates is deferred post-v1. |
 | **Bevy** | **0.18.x** (released 2026-01-13) | Game engine, ECS, rendering, windowing, input, asset loading | Current stable. 0.18 added first-party `FreeCamera`/`PanCamera` controllers and cargo feature collections (`2d`, `3d`, `ui`) — letting us disable 3D/PBR entirely for leaner builds. 0.17 (Sep 2025) introduced `TilemapChunk`, Bevy's first built-in tilemap primitive; 0.18 continues that trajectory. Pin exactly `0.18` and update deliberately — Bevy breaks its minor API every ~3 months. |
 | **wgpu** (transitively via Bevy) | whatever Bevy 0.18 pins | Graphics backend | Don't depend on directly. Bevy re-exports what we need; pulling in a second `wgpu` version is a well-known foot-gun. Let Bevy own it. |
 | **winit** (transitively via Bevy) | whatever Bevy 0.18 pins | Windowing | Same as wgpu — never depend on directly. |

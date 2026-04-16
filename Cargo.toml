@@ -17,7 +17,7 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.83"
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/scottweaver/land_of_neex"
 authors = ["Scott Weaver <scott.t.weaver@gmail.com>"]

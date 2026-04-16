@@ -7,7 +7,7 @@ dependency_graph:
   requires: []
   provides:
     - Cargo workspace with 11 crates (resolver=2, Bevy 0.18 caret-pinned)
-    - rust-toolchain.toml pinning Rust 1.83.0
+    - rust-toolchain.toml pinning Rust 1.85.0
     - .cargo/config.toml with mold linker
     - .gitignore asset safety set
     - MIT OR Apache-2.0 dual license
@@ -18,7 +18,7 @@ dependency_graph:
 tech_stack:
   added:
     - "Bevy 0.18 (caret pin, workspace dep)"
-    - "Rust 1.83.0 (pinned via rust-toolchain.toml)"
+    - "Rust 1.85.0 (pinned via rust-toolchain.toml)"
     - "mold linker (via .cargo/config.toml, x86_64-unknown-linux-gnu only)"
   patterns:
     - "Workspace shared-deps pattern (D-02): bevy = { workspace = true } in member crates"
@@ -62,7 +62,7 @@ decisions:
   - "D-03: resolver=2 (edition 2021), edition-2024 deferred post-v1"
   - "D-04: pub fn placeholder() + one trivial test per crate stub"
   - "D-05: neex-app additionally boots Bevy 0.18 empty window (FND-01)"
-  - "D-11: rust-toolchain.toml pinning stable 1.83.0"
+  - "D-11: rust-toolchain.toml pinning stable 1.85.0"
   - "D-12: .cargo/config.toml with mold linker under x86_64-unknown-linux-gnu"
   - "D-13: dev-fast = [bevy/dynamic_linking] opt-in on neex-app; default is static"
   - "D-15: MIT OR Apache-2.0 dual license, LICENSE-MIT + LICENSE-APACHE at repo root"
@@ -78,7 +78,7 @@ metrics:
 
 # Phase 1 Plan 01: Workspace Skeleton Summary
 
-**One-liner:** Cargo workspace with 11 crates, Bevy 0.18 caret-pinned, Rust 1.83.0 toolchain, mold linker, dual license, and neex-app Bevy empty-window binary for FND-01.
+**One-liner:** Cargo workspace with 11 crates, Bevy 0.18 caret-pinned, Rust 1.85.0 toolchain, mold linker, dual license, and neex-app Bevy empty-window binary for FND-01.
 
 ## What Was Built
 
@@ -87,7 +87,7 @@ metrics:
 Six workspace-root files created:
 
 - **`Cargo.toml`**: Workspace manifest with `resolver = "2"`, all 11 member paths, `[workspace.package]` table with version/edition/license/author, `[workspace.dependencies]` seeding `bevy = { version = "0.18", default-features = false, features = [...] }` and 10 format/runtime support libraries, and Bevy-recommended dev profile tweaks.
-- **`rust-toolchain.toml`**: Pinned to `channel = "1.83.0"` with `rustfmt` and `clippy` components.
+- **`rust-toolchain.toml`**: Pinned to `channel = "1.85.0"` with `rustfmt` and `clippy` components.
 - **`.cargo/config.toml`**: `rustflags = ["-C", "link-arg=-fuse-ld=mold"]` under `[target.x86_64-unknown-linux-gnu]` with README.md reference comment.
 - **`.gitignore`**: Full safety set including `/target/`, `/WoX/`, `**/*.CC`, `**/MAZE*`, `**/*.TIL`, `**/*.PAL`, `/config.toml`, IDE and OS patterns.
 - **`LICENSE-MIT`**: Standard MIT license, copyright 2026 Scott Weaver.
@@ -159,6 +159,26 @@ D-01, D-02, D-03, D-04, D-05, D-11, D-12, D-13, D-15, D-16 — all applied as sp
 - **FND-07** (partial): `bevy = { version = "0.18" }` caret-pinned in `[workspace.dependencies]`; PROVENANCE/CONTRIBUTING notes in Plan 02; CI gate in Plan 03
 
 ## Deviations from Plan
+
+### Toolchain Pin Raised 1.83.0 → 1.85.0 (post-checkpoint fix)
+
+**Found during:** Task 4 human verification — `cargo run -p neex-app` failed with `feature \`edition2024\` is required`.
+
+**Root cause:** Bevy 0.18 itself is written with `edition = "2024"` internally (independent of our workspace's `edition = "2021"` in D-03). Edition 2024 requires Rust 1.85+. The "~1.82 MSRV" figure recorded in early `.planning/research/STACK.md §Rust` was stale research, so D-11's "comfortable floor" of 1.83.0 wasn't actually above Bevy 0.18's real floor.
+
+**Fix (committed in the same 01-01 plan before the worktree merges):**
+- `rust-toolchain.toml`: `channel = "1.83.0"` → `"1.85.0"`
+- `Cargo.toml` `[workspace.package]`: `rust-version = "1.83"` → `"1.85"`
+- `01-CONTEXT.md` D-11: rationale rewritten to cite Bevy's internal edition-2024 floor
+- `.planning/research/STACK.md §Rust`: MSRV row corrected
+- `01-01-workspace-skeleton-PLAN.md`: all `1.83.0` / `1.83` references updated (acceptance criteria, verify commands, expected `rustc --version` stamp)
+
+**Follow-ups (post-merge housekeeping — tracked as a phase-level deviation, not blocking Wave 2 execution):**
+- `01-02-legal-docs` artifacts (`README.md`, `BEVY_VERSION_NOTES.md`) generated with 1.83.0 baked in — patch on master after 01-02 merges
+- `01-03-ci-pipeline-PLAN.md` CI template still references `1.83.0` — patch before Wave 2 executor runs
+- `ROADMAP.md`, `.planning/research/SUMMARY.md`, `01-DISCUSSION-LOG.md` footnotes — opportunistic updates
+
+**Risk:** Low. 1.85.0 is a strict superset of 1.83.0 for our code; no other part of the stack sits between them (rhai MSRV 1.66 is well below both). The `rust-version` field advertises the new floor to `cargo` and to future contributors.
 
 ### Agent Environment Limitation
 

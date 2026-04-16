@@ -52,8 +52,8 @@ must_haves:
       provides: "Workspace root with resolver=2, [workspace.dependencies] including bevy = \"0.18\""
       contains: "resolver = \"2\""
     - path: "rust-toolchain.toml"
-      provides: "Pinned stable Rust 1.83.0"
-      contains: "channel = \"1.83.0\""
+      provides: "Pinned stable Rust 1.85.0"
+      contains: "channel = \"1.85.0\""
     - path: ".cargo/config.toml"
       provides: "mold linker config for x86_64-unknown-linux-gnu"
       contains: "fuse-ld=mold"
@@ -162,7 +162,7 @@ mod tests {
   <files>Cargo.toml, rust-toolchain.toml, .cargo/config.toml, .gitignore, LICENSE-MIT, LICENSE-APACHE</files>
   <behavior>
     - `cargo metadata --format-version 1` succeeds from workspace root (even before crates exist — workspace manifest must be valid)
-    - `cargo --version` run in workspace respects rust-toolchain.toml and reports 1.83.0
+    - `cargo --version` run in workspace respects rust-toolchain.toml and reports 1.85.0
     - `.gitignore` prevents tracking of `WoX/`, `target/`, `config.toml` (user runtime config), and `*.CC` / `MAZE*` / `*.TIL` / `*.PAL` asset patterns
   </behavior>
   <action>
@@ -192,7 +192,7 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.83"
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/scottweaver/land_of_neex"
 authors = ["Scott Weaver <scott.t.weaver@gmail.com>"]
@@ -243,7 +243,7 @@ opt-level = 3
 
 ```toml
 [toolchain]
-channel = "1.83.0"
+channel = "1.85.0"
 components = ["rustfmt", "clippy"]
 profile = "minimal"
 ```
@@ -343,13 +343,13 @@ No downstream crate creates these files; this task owns them exclusively. After 
   </action>
   <verify>
     <automated>
-test -f Cargo.toml && grep -q 'resolver = "2"' Cargo.toml && grep -q 'bevy = { version = "0.18"' Cargo.toml && test -f rust-toolchain.toml && grep -q 'channel = "1.83.0"' rust-toolchain.toml && test -f .cargo/config.toml && grep -q 'fuse-ld=mold' .cargo/config.toml && test -f .gitignore && grep -qE '^/target/$' .gitignore && grep -qE '^/WoX/$' .gitignore && grep -qE '\*\*/\*\.CC' .gitignore && grep -qE '\*\*/MAZE\*' .gitignore && grep -qE '\*\*/\*\.TIL' .gitignore && grep -qE '\*\*/\*\.PAL' .gitignore && test -f LICENSE-MIT && grep -q 'MIT License' LICENSE-MIT && test -f LICENSE-APACHE && grep -q 'Apache License' LICENSE-APACHE && echo "TASK-1 OK"
+test -f Cargo.toml && grep -q 'resolver = "2"' Cargo.toml && grep -q 'bevy = { version = "0.18"' Cargo.toml && test -f rust-toolchain.toml && grep -q 'channel = "1.85.0"' rust-toolchain.toml && test -f .cargo/config.toml && grep -q 'fuse-ld=mold' .cargo/config.toml && test -f .gitignore && grep -qE '^/target/$' .gitignore && grep -qE '^/WoX/$' .gitignore && grep -qE '\*\*/\*\.CC' .gitignore && grep -qE '\*\*/MAZE\*' .gitignore && grep -qE '\*\*/\*\.TIL' .gitignore && grep -qE '\*\*/\*\.PAL' .gitignore && test -f LICENSE-MIT && grep -q 'MIT License' LICENSE-MIT && test -f LICENSE-APACHE && grep -q 'Apache License' LICENSE-APACHE && echo "TASK-1 OK"
     </automated>
   </verify>
   <acceptance_criteria>
     - `Cargo.toml` exists at workspace root, contains `resolver = "2"`, a `[workspace]` section with all 11 member paths, and `[workspace.dependencies]` with `bevy = { version = "0.18", ...` (caret pin, NOT `0.18.0`, NOT `git = "..."`)
     - `Cargo.toml` `[workspace.dependencies]` contains `bevy`, `binrw = "0.15"`, `bytes = "1"`, `thiserror = "2"`, `anyhow = "1"`, `tracing = "0.1"`, `tracing-subscriber`, `serde`, `toml = "0.8"`, `directories = "5"`, `walkdir = "2"`
-    - `rust-toolchain.toml` exists at workspace root with `channel = "1.83.0"`, `components = ["rustfmt", "clippy"]`
+    - `rust-toolchain.toml` exists at workspace root with `channel = "1.85.0"`, `components = ["rustfmt", "clippy"]`
     - `.cargo/config.toml` exists, contains `[target.x86_64-unknown-linux-gnu]` and `rustflags = ["-C", "link-arg=-fuse-ld=mold"]`, and has a leading comment referencing README.md
     - `.gitignore` contains (as exact lines): `/target/`, `/WoX/`, `**/*.CC`, `**/MAZE*`, `**/*.TIL`, `**/*.PAL`, `/config.toml`
     - `LICENSE-MIT` contains `MIT License` and a copyright line with 2026 and "Scott Weaver"
@@ -643,7 +643,7 @@ test -f app/neex-app/Cargo.toml && grep -q 'name = "neex-app"' app/neex-app/Carg
   <what-built>
     - Cargo workspace with 11 crates (Tasks 1-3)
     - Bevy 0.18 caret-pinned in workspace deps; `neex-app` uses `bevy = { workspace = true }`
-    - rust-toolchain.toml pinning 1.83.0, .cargo/config.toml with mold, .gitignore safety set, MIT+Apache dual license
+    - rust-toolchain.toml pinning 1.85.0, .cargo/config.toml with mold, .gitignore safety set, MIT+Apache dual license
     - `neex-app` main() that opens a Bevy window titled "Land of Neex"
     - `dev-fast` feature opt-in for Bevy dynamic_linking
     - All 11 crates compile, test, lint, and format cleanly
@@ -655,7 +655,7 @@ test -f app/neex-app/Cargo.toml && grep -q 'name = "neex-app"' app/neex-app/Carg
        ```
        rustc --version
        ```
-       Expected: `rustc 1.83.0 (<hash> 2024-11-26)` — rust-toolchain.toml should auto-install/select 1.83.0 on first cargo invocation.
+       Expected: `rustc 1.85.0 (<hash> 2025-02-20)` — rust-toolchain.toml should auto-install/select 1.85.0 on first cargo invocation.
 
     2. Run the default (static) build and window:
        ```
@@ -736,7 +736,7 @@ for fc in wox-install wox-archive wox-map wox-sprite wox-text; do
 done
 
 # Toolchain pin
-grep -q 'channel = "1.83.0"' rust-toolchain.toml
+grep -q 'channel = "1.85.0"' rust-toolchain.toml
 
 # Human verify (Task 4)
 cargo run -p neex-app  # developer sees a window open
