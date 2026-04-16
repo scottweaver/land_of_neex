@@ -1,0 +1,115 @@
+name: CI
+
+# Triggers per D-07:
+# - push to any branch → gives single-maintainer push-to-master flow a guardrail
+# - pull_request → gives PRs a distinct status check
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [master]
+
+# Sensible defaults for a Rust workspace.
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  # Opt out of incremental compilation in CI — faster cold builds, smaller cache.
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  # Single job per D-08: Linux-only for v1. Windows/macOS earn their matrix seats
+  # when platform expansion becomes v2 scope.
+  check:
+    name: Workspace check / fmt / clippy / test / guardrail
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Need full history for `git ls-files` to enumerate tracked files
+          # accurately in the asset-byte grep step.
+          fetch-depth: 1
+
+      - name: Install Linux build dependencies for Bevy
+        # Bevy 0.18 with x11 + wayland features needs these system libraries
+        # on ubuntu-latest to build successfully.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2-dev \
+            libudev-dev \
+            libwayland-dev \
+            libxkbcommon-dev \
+            pkg-config
+
+      - name: Install Rust toolchain
+        # rust-toolchain.toml pins 1.89.0; rustup reads it automatically on
+        # first cargo invocation. Explicit setup-toolchain step just ensures
+        # rustup is on PATH and components are installed.
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.89.0"
+          components: rustfmt, clippy
+
+      # Step 1 (D-09.1): Cache ~/.cargo/registry, ~/.cargo/git, target/.
+      # Bevy pulls a huge transitive dep graph; without cache, CI time balloons.
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          # Separate caches per workflow/job so dependency changes don't
+          # invalidate unrelated caches.
+          shared-key: "workspace-check"
+          cache-on-failure: true
+
+      # Step 2 (D-09.2): Workspace compiles.
+      - name: cargo check
+        run: cargo check --workspace --all-targets
+
+      # Step 3 (D-09.3): Formatting matches rustfmt defaults.
+      - name: cargo fmt --check
+        run: cargo fmt --all -- --check
+
+      # Step 4 (D-09.4): Clippy lints clean (zero warnings).
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # Step 5 (D-09.5): All tests pass. Stock cargo test per D-14 (advanced test
+      # runner deferred post-Phase 3 when test count grows).
+      - name: cargo test
+        run: cargo test --workspace --all-targets
+
+      # Step 6 (D-09.6, D-10): Asset-byte guardrail (FND-06, Pitfall 11).
+      # Scope: tracked files only via `git ls-files` — the working tree may
+      # contain /WoX/ (gitignored) legitimately for local dev; we only reject
+      # files that have been staged/committed.
+      #
+      # Patterns per FND-06:
+      #   *.CC      — archive files (case-insensitive to catch `.CC` and `.cc`)
+      #   MAZE*     — extracted map files
+      #   *.TIL     — tileset files
+      #   *.PAL     — palette files
+      #
+      # Failure mode: print the offending path and exit 1 with a clear
+      # "WoX asset bytes detected" message. Success: print "no WoX asset
+      # bytes tracked in git" and exit 0.
+      - name: Asset-byte guardrail (no committed WoX bytes)
+        run: |
+          set -eo pipefail
+          echo "Scanning tracked files for WoX asset bytes..."
+          # -iE: case-insensitive extended regex
+          # Pattern anchors: extensions at end-of-path; MAZE* matches basenames
+          # starting with MAZE (case-insensitive).
+          MATCHES=$(git ls-files | grep -iE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' || true)
+          if [ -n "$MATCHES" ]; then
+            echo "::error::WoX asset bytes detected in the repository."
+            echo "::error::Land of Neex must not commit copyrighted game assets."
+            echo "::error::Offending tracked files:"
+            while IFS= read -r path; do
+              echo "::error::  $path"
+            done <<< "$MATCHES"
+            echo "::error::See CONTRIBUTING.md Hard Rule 3 and .gitignore."
+            exit 1
+          fi
+          echo "OK: no WoX asset bytes tracked in git."
