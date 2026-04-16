@@ -32,7 +32,10 @@ Milestone v1.0 "Walk Around One Map" is a nine-phase slice that proves the entir
   3. Developer can push a commit that accidentally adds a `.CC`, `MAZE*`, `.TIL`, or `.PAL` file and watch CI fail the build with a clear "WoX asset bytes detected" error
   4. Developer can open `PROVENANCE.md`, `CONTRIBUTING.md`, and `BEVY_VERSION_NOTES.md` and see the spec-vs-tainted tier policy, the "no ScummVM `.cpp` reading + no Bevy `git=` deps" rules, and the pinned caret `"0.18"` version with milestone-boundary upgrade cadence
   5. `cargo metadata` reports exactly the expected 11 crates (`wox-install`, `wox-archive`, `wox-map`, `wox-sprite`, `wox-text`, `neex-assets`, `neex-world`, `neex-render`, `neex-input`, `neex-engine`, `neex-app`) with format crates having zero `bevy` dependency
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 01-01-PLAN.md — Workspace skeleton: Cargo workspace, 11 crate stubs, rust-toolchain 1.83.0, .cargo/config.toml (mold), .gitignore safety set, MIT+Apache dual license, neex-app Bevy 0.18 empty-window binary with dev-fast feature [FND-01, FND-02, FND-07]
+- [ ] 01-02-PLAN.md — Legal & provenance docs: PROVENANCE.md (two-tier policy + 11-row per-crate citation table), CONTRIBUTING.md (three hard rules + dev setup), BEVY_VERSION_NOTES.md (0.18 pin + milestone-boundary cadence), README.md (intro, build/run, BYO-WoX, mold, policy links) [FND-03, FND-04, FND-07]
+- [ ] 01-03-PLAN.md — CI pipeline: `.github/workflows/ci.yml` with Swatinem/rust-cache → cargo check → fmt → clippy → test → asset-byte grep guardrail; triggers on push + PR→master; ubuntu-latest; Rust 1.83.0 [FND-05, FND-06]
 
 ### Phase 2: Install Detection + CC Archive Decoding
 **Goal**: The app can locate a user's WoX install across all supported paths and correctly read any sub-file out of `XEEN.CC` / `DARK.CC` by name, with case-insensitive filesystem access gated through a VFS shim
