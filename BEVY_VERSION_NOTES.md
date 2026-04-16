@@ -11,7 +11,7 @@ project churns through 8+ major versions before v1.0 Full ships.
 
 **Bevy version:** `0.18` (caret, in `Cargo.toml` `[workspace.dependencies]`)
 **Cargo specifier:** `bevy = { version = "0.18", default-features = false, features = [...] }`
-**Rust toolchain:** 1.83.0 (pinned in `rust-toolchain.toml`)
+**Rust toolchain:** 1.89.0 (pinned in `rust-toolchain.toml`)
 **Pinned at:** 2026-04-16 (Phase 1 / Milestone v1.0)
 
 The caret `"0.18"` resolves to the latest `0.18.x` patch release at build
@@ -75,7 +75,7 @@ When bumping Bevy to the next minor version, perform in order:
 
 | Date | Bevy | Rust | Milestone | Notes |
 |------|------|------|-----------|-------|
-| 2026-04-16 | 0.18 | 1.83.0 | v1.0 (planning) | Initial pin. `default-features = false` with explicit feature list per `STACK.md` recommendations. No community Bevy-ecosystem plugins adopted yet — Phase 1 ships the workspace skeleton only. |
+| 2026-04-16 | 0.18 | 1.89.0 | v1.0 (planning) | Initial pin. `default-features = false` with explicit feature list per `STACK.md` recommendations. No community Bevy-ecosystem plugins adopted yet — Phase 1 ships the workspace skeleton only. |
 
 ---
 

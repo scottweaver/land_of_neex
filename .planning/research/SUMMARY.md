@@ -73,7 +73,7 @@ STACK: `lon_core` + `lon_app` (coarse 2-crate split). ARCHITECTURE: `wox-*` + `n
 ### Recommended Stack (`.planning/research/STACK.md`)
 
 **Core:**
-- **Rust 1.83+ edition 2021** (MSRV gated by Bevy)
+- **Rust 1.89+ edition 2021** (MSRV gated by Bevy 0.18.1's published `rust-version`; workspace stays on edition 2021)
 - **Bevy 0.18** (pinned caret, not git; upgrade only at milestone boundaries)
 - **binrw 0.15** (seekable binary parser — beats `nom`/`deku`/`zerocopy` for the CC TOC+payload layout)
 - **bevy_pixcam 0.18** (pixel-perfect 320×200 integer camera)

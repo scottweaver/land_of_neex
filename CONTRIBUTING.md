@@ -66,8 +66,10 @@ runtime.
 
 Requirements:
 
-- **Rust 1.83.0** (pinned in `rust-toolchain.toml` — `rustup` will
-  auto-install on first `cargo` invocation).
+- **Rust 1.89.0** (pinned in `rust-toolchain.toml` — `rustup` will
+  auto-install on first `cargo` invocation). Driven by Bevy 0.18.1's
+  published MSRV; see [DEV_ENVIRONMENT_SETUP.md](DEV_ENVIRONMENT_SETUP.md)
+  for full rationale.
 - **Linux desktop** (X11 or Wayland). v1.0 is Linux-only.
 - **mold linker** (optional but recommended — Bevy link times are painful
   without it).

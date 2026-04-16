@@ -15,7 +15,7 @@ must_haves:
     - "CI runs, in order: Swatinem/rust-cache → cargo check → cargo fmt --check → cargo clippy -D warnings → cargo test → asset-byte grep"
     - "A commit that adds a tracked `.CC`, `MAZE*`, `.TIL`, or `.PAL` file causes CI to fail with a clear \"WoX asset bytes detected\" error"
     - "A clean commit that follows the workspace and lint rules passes CI without intervention"
-    - "The CI workflow uses the same Rust toolchain (1.83.0) as local development, via the committed rust-toolchain.toml"
+    - "The CI workflow uses the same Rust toolchain (1.89.0) as local development, via the committed rust-toolchain.toml"
   artifacts:
     - path: ".github/workflows/ci.yml"
       provides: "GitHub Actions workflow running the Phase 1 guardrail pipeline"
@@ -62,7 +62,7 @@ Output: A single `.github/workflows/ci.yml` committed to the repo, verified by t
 <interfaces>
 <!-- Expected workspace state when this plan runs (post-Wave 1). -->
 - Cargo.toml (workspace root, resolver=2, bevy pinned 0.18)
-- rust-toolchain.toml (channel = 1.83.0)
+- rust-toolchain.toml (channel = 1.89.0)
 - 11 crates exist (5 wox-*, 5 neex-*, 1 neex-app binary)
 - .gitignore has the asset-byte patterns as defense-in-depth
 - PROVENANCE.md / CONTRIBUTING.md / BEVY_VERSION_NOTES.md / README.md exist
@@ -89,7 +89,7 @@ Output: A single `.github/workflows/ci.yml` committed to the repo, verified by t
     - .planning/phases/01-foundations/01-CONTEXT.md (D-06 through D-10, D-14 — authoritative)
     - .planning/research/PITFALLS.md §Pitfall 6 (Bevy version churn — CI must pin Rust/Bevy), §Pitfall 11 (committed assets — CI grep is the authoritative gate)
     - Cargo.toml (confirm workspace member list — CI runs `cargo check --workspace` against it)
-    - rust-toolchain.toml (confirm 1.83.0 — CI uses this via rustup's auto-selection)
+    - rust-toolchain.toml (confirm 1.89.0 — CI uses this via rustup's auto-selection)
     - .gitignore (confirm asset-pattern alignment — CI patterns must match .gitignore patterns)
   </read_first>
   <files>.github/workflows/ci.yml</files>
@@ -155,12 +155,12 @@ jobs:
             pkg-config
 
       - name: Install Rust toolchain
-        # rust-toolchain.toml pins 1.83.0; rustup reads it automatically on
+        # rust-toolchain.toml pins 1.89.0; rustup reads it automatically on
         # first cargo invocation. Explicit setup-toolchain step just ensures
         # rustup is on PATH and components are installed.
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: "1.83.0"
+          toolchain: "1.89.0"
           components: rustfmt, clippy
 
       # Step 1 (D-09.1): Cache ~/.cargo/registry, ~/.cargo/git, target/.
@@ -245,7 +245,7 @@ jobs:
 7. **Pin action versions:**
    - `actions/checkout@v4` (current stable)
    - `Swatinem/rust-cache@v2` (current stable)
-   - `dtolnay/rust-toolchain@stable` with explicit `toolchain: "1.83.0"` — belt-and-suspenders with rust-toolchain.toml
+   - `dtolnay/rust-toolchain@stable` with explicit `toolchain: "1.89.0"` — belt-and-suspenders with rust-toolchain.toml
 
 8. **The pipe regex** `(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)` is case-insensitive (`-iE` flag) so it catches `XEEN.CC`, `xeen.cc`, `Xeen.CC`, `MAZE0001.DAT`, `maze0001.dat`, `foo.TIL`, `FOO.pal`, etc. The `(^|/)maze` anchor prevents false positives like `amazement.md` while catching both top-level `MAZE0001.DAT` and nested `path/to/MAZE9999.evt`.
 
@@ -272,7 +272,7 @@ Do NOT commit yet — commit happens after the human-verify checkpoint passes.
   </action>
   <verify>
     <automated>
-test -f .github/workflows/ci.yml && [ "$(wc -l < .github/workflows/ci.yml)" -ge 50 ] && python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))" && grep -q 'ubuntu-latest' .github/workflows/ci.yml && grep -q 'Swatinem/rust-cache' .github/workflows/ci.yml && grep -q 'cargo check --workspace' .github/workflows/ci.yml && grep -q 'cargo fmt --all -- --check' .github/workflows/ci.yml && grep -q 'cargo clippy --workspace --all-targets -- -D warnings' .github/workflows/ci.yml && grep -q 'cargo test --workspace' .github/workflows/ci.yml && grep -q 'git ls-files' .github/workflows/ci.yml && grep -q 'WoX asset bytes detected' .github/workflows/ci.yml && grep -q 'pull_request' .github/workflows/ci.yml && grep -q 'branches: \[master\]' .github/workflows/ci.yml && grep -q '1.83.0' .github/workflows/ci.yml && ! grep -qE 'cargo-nextest|nextest' .github/workflows/ci.yml && ! grep -qE 'mold|fuse-ld' .github/workflows/ci.yml && echo "" | grep -iE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' >/dev/null || true && echo "XEEN.CC" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "path/to/MAZE0001.DAT" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "foo.TIL" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "bar.PAL" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && ! echo "src/amazement.rs" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && ! echo "README.md" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "TASK-1 OK"
+test -f .github/workflows/ci.yml && [ "$(wc -l < .github/workflows/ci.yml)" -ge 50 ] && python3 -c "import yaml; yaml.safe_load(open('.github/workflows/ci.yml'))" && grep -q 'ubuntu-latest' .github/workflows/ci.yml && grep -q 'Swatinem/rust-cache' .github/workflows/ci.yml && grep -q 'cargo check --workspace' .github/workflows/ci.yml && grep -q 'cargo fmt --all -- --check' .github/workflows/ci.yml && grep -q 'cargo clippy --workspace --all-targets -- -D warnings' .github/workflows/ci.yml && grep -q 'cargo test --workspace' .github/workflows/ci.yml && grep -q 'git ls-files' .github/workflows/ci.yml && grep -q 'WoX asset bytes detected' .github/workflows/ci.yml && grep -q 'pull_request' .github/workflows/ci.yml && grep -q 'branches: \[master\]' .github/workflows/ci.yml && grep -q '1.89.0' .github/workflows/ci.yml && ! grep -qE 'cargo-nextest|nextest' .github/workflows/ci.yml && ! grep -qE 'mold|fuse-ld' .github/workflows/ci.yml && echo "" | grep -iE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' >/dev/null || true && echo "XEEN.CC" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "path/to/MAZE0001.DAT" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "foo.TIL" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "bar.PAL" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && ! echo "src/amazement.rs" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && ! echo "README.md" | grep -qiE '(\.cc$|(^|/)maze[^/]*$|\.til$|\.pal$)' && echo "TASK-1 OK"
     </automated>
   </verify>
   <acceptance_criteria>
@@ -280,7 +280,7 @@ test -f .github/workflows/ci.yml && [ "$(wc -l < .github/workflows/ci.yml)" -ge 
     - Workflow triggers on `push` to all branches AND `pull_request` targeting `master` (verified by presence of `pull_request` + `branches: [master]` tokens)
     - Runs on `ubuntu-latest` exclusively (no matrix, no windows/macos strings)
     - Uses `Swatinem/rust-cache` action (verified by token match)
-    - Pins Rust toolchain to `1.83.0` (verified by literal `1.83.0` match in the file)
+    - Pins Rust toolchain to `1.89.0` (verified by literal `1.89.0` match in the file)
     - Contains, in sequence, these six step invocations: `cargo check --workspace`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, plus `git ls-files` asset-byte grep and the literal string "WoX asset bytes detected"
     - Does NOT contain `nextest` or `cargo-nextest` (per D-14)
     - Does NOT contain `mold` or `fuse-ld` in CI steps (per D-12 — mold is local-only)
@@ -295,7 +295,7 @@ test -f .github/workflows/ci.yml && [ "$(wc -l < .github/workflows/ci.yml)" -ge 
   <what-built>
     - `.github/workflows/ci.yml` — GitHub Actions workflow with the 6-step pipeline and asset-byte guardrail
     - Triggers on push (any branch) + PR (→ master)
-    - Runs on ubuntu-latest with Rust 1.83.0 and Swatinem/rust-cache
+    - Runs on ubuntu-latest with Rust 1.89.0 and Swatinem/rust-cache
   </what-built>
   <how-to-verify>
     **Developer: this checkpoint requires pushing to GitHub and observing the Actions tab. It verifies FND-05 (CI runs cargo check/fmt/clippy on every push) and FND-06 (CI fails on committed WoX bytes). Do NOT skip — this is the only way to verify the authoritative gate works before other phases depend on it.**
@@ -396,7 +396,7 @@ test -f .github/workflows/ci.yml && [ "$(wc -l < .github/workflows/ci.yml)" -ge 
   <files>n/a — human verification only; no files in the repo are produced or modified. Task 2 Part B creates a transient test branch that is deleted before approval.</files>
   <action>Present the how-to-verify Parts A, B, and optionally C to the developer and wait for the resume signal. The developer pushes to GitHub (happy path), then creates a throwaway branch with a placeholder .CC file to exercise the asset-byte guardrail end-to-end, then cleans up. No file modifications to the repository proper are made — only transient test branches that are deleted.</action>
   <verify>Developer manually pushes to GitHub, observes the Actions tab, creates and pushes a test branch with a forbidden filename, observes the guardrail reject it, cleans up the test branch, and types "approved" — OR describes which part failed.</verify>
-  <done>Developer has confirmed that FND-05 is met (CI runs cargo check/fmt/clippy/test on every push against ubuntu-latest with Rust 1.83.0) AND FND-06 is met (CI fails with "WoX asset bytes detected" on a committed .CC file). All test branches are deleted and the master branch is clean.</done>
+  <done>Developer has confirmed that FND-05 is met (CI runs cargo check/fmt/clippy/test on every push against ubuntu-latest with Rust 1.89.0) AND FND-06 is met (CI fails with "WoX asset bytes detected" on a committed .CC file). All test branches are deleted and the master branch is clean.</done>
 </task>
 
 </tasks>
@@ -445,7 +445,7 @@ grep -n 'git ls-files' .github/workflows/ci.yml
 Plan 03 completes when:
 1. `.github/workflows/ci.yml` exists with valid YAML (FND-05)
 2. Workflow triggers on push (any branch) + PR (→ master) per D-07
-3. Runs on ubuntu-latest with Rust 1.83.0 per D-08, D-11
+3. Runs on ubuntu-latest with Rust 1.89.0 per D-08, D-11
 4. All 6 pipeline steps present and in order per D-09: cache → check → fmt → clippy → test → asset-byte grep
 5. Asset-byte grep uses `git ls-files` (not working-tree scan) per D-10, targeting `*.CC`, `MAZE*`, `*.TIL`, `*.PAL` patterns
 6. Regex verified correct via inline positive/negative test cases (Task 1 automated)

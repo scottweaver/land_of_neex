@@ -26,9 +26,13 @@ plan and [`.planning/STATE.md`](.planning/STATE.md) for current progress.
 
 - **Linux desktop** (X11 or Wayland). v1.0 is Linux-only; other platforms
   arrive post-v1.
-- **Rust** — `rustup` installs 1.83.0 automatically on first `cargo`
+- **Rust** — `rustup` installs 1.89.0 automatically on first `cargo`
   invocation via the pinned `rust-toolchain.toml`.
 - **mold linker** (recommended, see below).
+- **System dev headers** — Wayland, X11, libxkbcommon, libudev, and GL
+  need to be present at build time. Package names differ per distro;
+  full per-distro commands (including Bazzite / atomic Fedora via
+  distrobox) live in [DEV_ENVIRONMENT_SETUP.md](DEV_ENVIRONMENT_SETUP.md).
 
 ### Clone
 
@@ -112,7 +116,7 @@ or a `config.toml` entry. Details in Phase 2.
 ```
 land_of_neex/
 ├── Cargo.toml                    # workspace root (resolver=2, [workspace.dependencies])
-├── rust-toolchain.toml           # Rust 1.83.0 pin
+├── rust-toolchain.toml           # Rust 1.89.0 pin
 ├── .cargo/config.toml            # mold linker config
 ├── crates/
 │   ├── wox-install/              # locate the user's WoX install (Bevy-free)
