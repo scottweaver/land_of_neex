@@ -12,7 +12,8 @@ fn main() {
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
                 title: "Land of Neex".to_string(),
-                resolution: (1280.0, 800.0).into(),
+                // Bevy 0.18 changed WindowResolution::From to integer pixel sizes.
+                resolution: (1280u32, 800u32).into(),
                 ..default()
             }),
             ..default()
