@@ -29,7 +29,7 @@ Everything else — QoL features, modding, other platforms, MM5/World scope — 
 
 <!-- Shipped and confirmed valuable. -->
 
-(None yet — ship to validate)
+- [x] **Foundations in place** (Phase 1, 2026-04-16) — Cargo workspace with 11 crates, Bevy 0.18 caret-pinned, Rust 1.89.0 toolchain pinned via `rust-toolchain.toml`, mold linker config, MIT OR Apache-2.0 dual license, `PROVENANCE.md` / `CONTRIBUTING.md` / `BEVY_VERSION_NOTES.md` policy docs, GitHub Actions CI with `cargo check/fmt/clippy/test` + committed-asset-byte guardrail, `DEV_ENVIRONMENT_SETUP.md` for per-distro builds (including Bazzite/atomic-Fedora via distrobox). The `neex-app` binary opens a Bevy 0.18 window on a fresh clone. All 7 FND requirements satisfied (FND-01..FND-07).
 
 ### Active
 
@@ -115,4 +115,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-16 after starting milestone v1.0*
+*Last updated: 2026-04-16 after completing Phase 1 (Foundations)*

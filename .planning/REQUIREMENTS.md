@@ -11,13 +11,13 @@ Requirements for milestone v1.0 "Walk Around One Map." Each maps to exactly one 
 
 *Project bootstrap, legal/version discipline, workspace layout, CI guardrails.*
 
-- [ ] **FND-01**: Developer can build an empty Bevy 0.18 app that opens a window on Linux desktop from a single `cargo run`
-- [ ] **FND-02**: Codebase is a cargo workspace split into Bevy-free format crates (`wox-install`, `wox-archive`, `wox-map`, `wox-sprite`, `wox-text`) and Bevy plugin crates (`neex-assets`, `neex-world`, `neex-render`, `neex-input`, `neex-engine`, `neex-app`)
-- [ ] **FND-03**: Developer has a written, committed provenance policy (`PROVENANCE.md`) distinguishing spec-tier sources (wiki, OpenXeen, hex-editor, DOSBox observation) from tainted-tier sources (ScummVM `.cpp`), with per-module citation requirement
-- [ ] **FND-04**: Developer has a committed `CONTRIBUTING.md` forbidding ScummVM `.cpp` source reading and Bevy `git=` dependencies
-- [ ] **FND-05**: CI (GitHub Actions or equivalent) runs `cargo check`, `cargo fmt --check`, and `cargo clippy -D warnings` on every push
-- [ ] **FND-06**: CI greps the working tree for committed WoX asset bytes (`*.CC`, `MAZE*`, `*.TIL`, `*.PAL`) and fails the build if any are present
-- [ ] **FND-07**: Bevy version is pinned to caret `"0.18"` in every crate's `Cargo.toml`; upgrade cadence is documented in `BEVY_VERSION_NOTES.md` as "milestone boundaries only"
+- [x] **FND-01**: Developer can build an empty Bevy 0.18 app that opens a window on Linux desktop from a single `cargo run` _(validated Phase 1)_
+- [x] **FND-02**: Codebase is a cargo workspace split into Bevy-free format crates (`wox-install`, `wox-archive`, `wox-map`, `wox-sprite`, `wox-text`) and Bevy plugin crates (`neex-assets`, `neex-world`, `neex-render`, `neex-input`, `neex-engine`, `neex-app`) _(validated Phase 1)_
+- [x] **FND-03**: Developer has a written, committed provenance policy (`PROVENANCE.md`) distinguishing spec-tier sources (wiki, OpenXeen, hex-editor, DOSBox observation) from tainted-tier sources (ScummVM `.cpp`), with per-module citation requirement _(validated Phase 1)_
+- [x] **FND-04**: Developer has a committed `CONTRIBUTING.md` forbidding ScummVM `.cpp` source reading and Bevy `git=` dependencies _(validated Phase 1)_
+- [x] **FND-05**: CI (GitHub Actions or equivalent) runs `cargo check`, `cargo fmt --check`, and `cargo clippy -D warnings` on every push _(validated Phase 1)_
+- [x] **FND-06**: CI greps the working tree for committed WoX asset bytes (`*.CC`, `MAZE*`, `*.TIL`, `*.PAL`) and fails the build if any are present _(validated Phase 1)_
+- [x] **FND-07**: Bevy version is pinned to caret `"0.18"` in every crate's `Cargo.toml`; upgrade cadence is documented in `BEVY_VERSION_NOTES.md` as "milestone boundaries only" _(validated Phase 1)_
 
 ### Install Detection
 
@@ -176,13 +176,13 @@ Requirements for milestone v1.0 "Walk Around One Map." Each maps to exactly one 
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FND-01 | Phase 1 | Pending |
-| FND-02 | Phase 1 | Pending |
-| FND-03 | Phase 1 | Pending |
-| FND-04 | Phase 1 | Pending |
-| FND-05 | Phase 1 | Pending |
-| FND-06 | Phase 1 | Pending |
-| FND-07 | Phase 1 | Pending |
+| FND-01 | Phase 1 | Validated (2026-04-16) |
+| FND-02 | Phase 1 | Validated (2026-04-16) |
+| FND-03 | Phase 1 | Validated (2026-04-16) |
+| FND-04 | Phase 1 | Validated (2026-04-16) |
+| FND-05 | Phase 1 | Validated (2026-04-16) |
+| FND-06 | Phase 1 | Validated (2026-04-16) |
+| FND-07 | Phase 1 | Validated (2026-04-16) |
 | INST-01 | Phase 2 | Pending |
 | INST-02 | Phase 2 | Pending |
 | INST-03 | Phase 2 | Pending |
