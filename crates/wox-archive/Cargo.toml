@@ -1,0 +1,11 @@
+[package]
+name = "wox-archive"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Parse .CC archive files (TOC decryption, payload XOR, 16-bit filename hash) — Bevy-free."
+
+[dependencies]

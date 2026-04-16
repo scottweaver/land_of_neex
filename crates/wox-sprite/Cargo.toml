@@ -1,0 +1,11 @@
+[package]
+name = "wox-sprite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Decode WoX sprite/FWL/SWL/GND/SKY/OBJ/MON families into indexed-color bitmaps + palette resolution — Bevy-free."
+
+[dependencies]

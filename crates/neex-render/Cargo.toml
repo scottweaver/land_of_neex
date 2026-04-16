@@ -1,0 +1,12 @@
+[package]
+name = "neex-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Bevy plugin: 320x200 render-to-texture canvas with AspectCorrectionMode integer-scale output."
+
+[dependencies]
+bevy = { workspace = true }

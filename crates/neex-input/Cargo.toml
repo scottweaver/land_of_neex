@@ -1,0 +1,12 @@
+[package]
+name = "neex-input"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Bevy plugin: keyboard input → MoveIntent / TurnIntent events (discrete press, WoX turn-grid semantics)."
+
+[dependencies]
+bevy = { workspace = true }
