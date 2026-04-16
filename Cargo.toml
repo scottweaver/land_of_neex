@@ -38,6 +38,11 @@ bevy = { version = "0.18", default-features = false, features = [
     "wayland",
     "multi_threaded",
     "tonemapping_luts",
+    # Bevy 0.18 made zstd backend choice explicit; bevy_core_pipeline transitively
+    # needs it for KTX2 texture decompression. `zstd_rust` is pure Rust (no extra
+    # system deps beyond what we already require). Switch to `zstd_c` if we ever
+    # see the libzstd C path measurably faster; not worth the system dep today.
+    "zstd_rust",
 ] }
 
 # Format + runtime support libraries (placeholder entries; crates that need them
