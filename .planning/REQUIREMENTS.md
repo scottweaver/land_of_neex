@@ -176,22 +176,65 @@ Requirements for milestone v1.0 "Walk Around One Map." Each maps to exactly one 
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FND-01–07   | —     | Pending |
-| INST-01–05  | —     | Pending |
-| ARCH-01–05  | —     | Pending |
-| DECO-01–07  | —     | Pending |
-| ASST-01–04  | —     | Pending |
-| RNDR-01–05  | —     | Pending |
-| WRLD-01–05  | —     | Pending |
-| FP-01–05    | —     | Pending |
-| CTRL-01–05  | —     | Pending |
-| GATE-01–05  | —     | Pending |
+| FND-01 | Phase 1 | Pending |
+| FND-02 | Phase 1 | Pending |
+| FND-03 | Phase 1 | Pending |
+| FND-04 | Phase 1 | Pending |
+| FND-05 | Phase 1 | Pending |
+| FND-06 | Phase 1 | Pending |
+| FND-07 | Phase 1 | Pending |
+| INST-01 | Phase 2 | Pending |
+| INST-02 | Phase 2 | Pending |
+| INST-03 | Phase 2 | Pending |
+| INST-04 | Phase 2 | Pending |
+| INST-05 | Phase 2 | Pending |
+| ARCH-01 | Phase 2 | Pending |
+| ARCH-02 | Phase 2 | Pending |
+| ARCH-03 | Phase 2 | Pending |
+| ARCH-04 | Phase 2 | Pending |
+| ARCH-05 | Phase 2 | Pending |
+| DECO-01 | Phase 3 | Pending |
+| DECO-02 | Phase 3 | Pending |
+| DECO-03 | Phase 3 | Pending |
+| DECO-04 | Phase 3 | Pending |
+| DECO-05 | Phase 3 | Pending |
+| DECO-06 | Phase 3 | Pending |
+| DECO-07 | Phase 3 | Pending |
+| ASST-01 | Phase 4 | Pending |
+| ASST-02 | Phase 4 | Pending |
+| ASST-03 | Phase 4 | Pending |
+| ASST-04 | Phase 4 | Pending |
+| RNDR-01 | Phase 5 | Pending |
+| RNDR-02 | Phase 5 | Pending |
+| RNDR-03 | Phase 5 | Pending |
+| RNDR-04 | Phase 5 | Pending |
+| RNDR-05 | Phase 5 | Pending |
+| WRLD-01 | Phase 6 | Pending |
+| WRLD-02 | Phase 6 | Pending |
+| WRLD-03 | Phase 6 | Pending |
+| WRLD-04 | Phase 6 | Pending |
+| WRLD-05 | Phase 6 | Pending |
+| FP-01 | Phase 7 | Pending |
+| FP-02 | Phase 7 | Pending |
+| FP-03 | Phase 7 | Pending |
+| FP-04 | Phase 7 | Pending |
+| FP-05 | Phase 7 | Pending |
+| CTRL-01 | Phase 8 | Pending |
+| CTRL-02 | Phase 8 | Pending |
+| CTRL-03 | Phase 8 | Pending |
+| CTRL-04 | Phase 8 | Pending |
+| CTRL-05 | Phase 8 | Pending |
+| GATE-01 | Phase 9 | Pending |
+| GATE-02 | Phase 9 | Pending |
+| GATE-03 | Phase 9 | Pending |
+| GATE-04 | Phase 9 | Pending |
+| GATE-05 | Phase 9 | Pending |
 
 **Coverage:**
-- v1.0 requirements: 48 total
-- Mapped to phases: 0 (roadmap not yet created)
-- Unmapped: 48 ⚠️ (will resolve after /gsd-roadmapper runs)
+- v1.0 requirements: 53 total (prior count of 48 in this document was incorrect; actual per-category sum is 7+5+5+7+4+5+5+5+5+5 = 53)
+- Mapped to phases: 53
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-16*
-*Last updated: 2026-04-16 after v1.0 definition*
+*Last updated: 2026-04-16 after roadmap creation (9 phases, 100% coverage)*
