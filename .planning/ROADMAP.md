@@ -50,7 +50,7 @@ Milestone v1.0 "Walk Around One Map" is a nine-phase slice that proves the entir
 **Plans**: 4 plans
 - [x] 02-01-PLAN.md — wox-archive crate: hash + toc + payload decoders + CcArchive public type + synthetic-fixture tests + golden-test scaffold [ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05]
 - [x] 02-02-PLAN.md — wox-install VFS shim: case-insensitive flat-root lookup, collision detection, path-traversal rejection + tempfile integration tests [INST-01]
-- [ ] 02-03-PLAN.md — wox-install Wave 2: auto-scan + CLI/env/config precedence resolver + validate_install + neex-app main() wiring [INST-01, INST-02, INST-03, INST-05]
+- [x] 02-03-PLAN.md — wox-install Wave 2: auto-scan + CLI/env/config precedence resolver + validate_install + neex-app main() wiring [INST-01, INST-02, INST-03, INST-05]
 - [ ] 02-04-PLAN.md — CI Step 7: VFS-bypass guardrail rejecting raw fs::* in crates/wox-*/src/ except vfs.rs + resolve.rs [INST-04, INST-05]
 **Research flag**: RESOLVED — 02-RESEARCH.md cross-checked CC TOC rolling-XOR schedule + rotate-and-add hash against woxar README (MIT licensed) + Xeen Wiki spec; hash case convention empirically validated via a 5-min spike in Plan 02-01 Task 1.
 

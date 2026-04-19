@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: Ship
 status: executing
-stopped_at: Phase 2 Wave 1 complete (02-01 + 02-02 merged)
-last_updated: "2026-04-19T02:00:00.000Z"
-last_activity: 2026-04-19 -- Phase 02 Wave 1 merged (wox-archive + wox-install VFS)
+stopped_at: Phase 2 Wave 2 in progress (02-03 merged; 02-04 CHECKPOINT pending)
+last_updated: "2026-04-19T03:00:00.000Z"
+last_activity: 2026-04-19 -- Phase 02 plan 02-03 merged (install resolver + neex-app wiring)
 progress:
   total_phases: 9
   completed_phases: 1
   total_plans: 7
-  completed_plans: 5
-  percent: 71
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-04-16)
 ## Current Position
 
 Phase: 2
-Plan: Wave 2 (02-03 + 02-04 pending)
-Status: Wave 1 merged + tests green; Wave 2 pending (02-04 requires user CHECKPOINT)
-Last activity: 2026-04-19 -- Phase 02 Wave 1 merged
+Plan: 02-04 CI VFS guardrail (CHECKPOINT — autonomous=false)
+Status: 02-03 merged + workspace tests green; 02-04 ready for inline execution
+Last activity: 2026-04-19 -- Phase 02 plan 02-03 merged
 
-Progress: [█████░░░░░] 50%
+Progress: [████████░░] 75%
 
 ## Performance Metrics
 
