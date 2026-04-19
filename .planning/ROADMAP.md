@@ -47,8 +47,12 @@ Milestone v1.0 "Walk Around One Map" is a nine-phase slice that proves the entir
   3. Developer can rename the real `XEEN.CC` to `xeen.cc` on disk and the app still loads it through the `VfsLayer` shim; `cargo test -p wox-archive` passes against that lowercase fixture
   4. Developer can run `cargo test -p wox-archive` and see unit tests against in-tree synthetic fixtures plus golden-file tests reading specific known-hash entries out of the developer's real `XEEN.CC` with byte-for-byte expected output (TOC rolling-XOR, 0x35 payload XOR, and filename hash each covered independently)
   5. Any attempt to `std::fs::File::open` a WoX asset outside the `VfsLayer` is rejected by a CI grep rule and the build fails
-**Plans**: TBD
-**Research flag**: recommended — CC TOC rolling-XOR schedule semantics and rotate-and-add hash cross-check against `woxar` need deeper spec-tier research before plan-phase
+**Plans**: 4 plans
+- [ ] 02-01-PLAN.md — wox-archive crate: hash + toc + payload decoders + CcArchive public type + synthetic-fixture tests + golden-test scaffold [ARCH-01, ARCH-02, ARCH-03, ARCH-04, ARCH-05]
+- [ ] 02-02-PLAN.md — wox-install VFS shim: case-insensitive flat-root lookup, collision detection, path-traversal rejection + tempfile integration tests [INST-01]
+- [ ] 02-03-PLAN.md — wox-install Wave 2: auto-scan + CLI/env/config precedence resolver + validate_install + neex-app main() wiring [INST-01, INST-02, INST-03, INST-05]
+- [ ] 02-04-PLAN.md — CI Step 7: VFS-bypass guardrail rejecting raw fs::* in crates/wox-*/src/ except vfs.rs + resolve.rs [INST-04, INST-05]
+**Research flag**: RESOLVED — 02-RESEARCH.md cross-checked CC TOC rolling-XOR schedule + rotate-and-add hash against woxar README (MIT licensed) + Xeen Wiki spec; hash case convention empirically validated via a 5-min spike in Plan 02-01 Task 1.
 
 ### Phase 3: Format Decoders (MAZE + Sprite + Palette)
 **Goal**: Pure-Rust Bevy-free decoders turn raw CC bytes into typed `WoxMap`, `WoxSprite`, and palette structures with round-trip fidelity on events and full auxiliary-file coverage, freezing the modding-visible schema for the whole milestone
