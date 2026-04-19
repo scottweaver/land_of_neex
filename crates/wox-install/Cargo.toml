@@ -9,3 +9,7 @@ authors.workspace = true
 description = "Detect and validate a World of Xeen install (GOG/CD/user override) — Bevy-free."
 
 [dependencies]
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3"
