@@ -1,0 +1,36 @@
+{
+  "notes": "Hash-only manifest for XEEN.CC golden tests. No game bytes committed. See D-13 / PROVENANCE.md. Populate entries by running woxar locally against ./WoX/XEEN.CC and SHA-256-hashing the first 256 bytes of each extracted entry. Example: woxar extract XEEN.CC PAL.000 | sha256sum.",
+  "source_archive_filename": "XEEN.CC",
+  "entries": [
+    {
+      "name": "PAL.000",
+      "name_hash_u16": null,
+      "decrypted_length": 0,
+      "sha256_decrypted_first_256": "TBD"
+    },
+    {
+      "name": "MAZE0001.DAT",
+      "name_hash_u16": null,
+      "decrypted_length": 0,
+      "sha256_decrypted_first_256": "TBD"
+    },
+    {
+      "name": "WALLXEEN.TIL",
+      "name_hash_u16": null,
+      "decrypted_length": 0,
+      "sha256_decrypted_first_256": "TBD"
+    },
+    {
+      "name": "COPY.PRO",
+      "name_hash_u16": null,
+      "decrypted_length": 0,
+      "sha256_decrypted_first_256": "TBD"
+    },
+    {
+      "name": "SCROLL.FNT",
+      "name_hash_u16": null,
+      "decrypted_length": 0,
+      "sha256_decrypted_first_256": "TBD"
+    }
+  ]
+}
