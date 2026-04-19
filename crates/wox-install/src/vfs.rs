@@ -29,6 +29,7 @@ use std::sync::Arc;
 use crate::error::VfsError;
 
 /// Case-insensitive flat-root lookup over an install directory.
+#[derive(Debug)]
 pub struct VfsLayer {
     install_root: PathBuf,
     /// Lowercase name → actual on-disk `PathBuf`. Flat: root direct children only.
@@ -94,7 +95,10 @@ impl VfsLayer {
         let path = self.index.get(&key).ok_or_else(|| {
             io::Error::new(
                 io::ErrorKind::NotFound,
-                format!("VFS: {name:?} not found in install root {:?}", self.install_root),
+                format!(
+                    "VFS: {name:?} not found in install root {:?}",
+                    self.install_root
+                ),
             )
         })?;
         let bytes = std::fs::read(path)?;

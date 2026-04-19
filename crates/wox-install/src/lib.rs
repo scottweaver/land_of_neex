@@ -15,8 +15,8 @@
 //! precedence chain (CLI > env > config > auto-scan) and feed the resolved
 //! path into `VfsLayer::build`.
 
-pub mod vfs;
 mod error;
+pub mod vfs;
 
 pub use error::{InstallError, VfsError};
 pub use vfs::VfsLayer;

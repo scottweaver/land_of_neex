@@ -26,10 +26,7 @@ pub enum VfsError {
     },
 
     #[error("VFS rejected name {name:?}: {reason}")]
-    InvalidName {
-        name: String,
-        reason: &'static str,
-    },
+    InvalidName { name: String, reason: &'static str },
 }
 
 /// Errors raised by install detection / resolution.
@@ -41,7 +38,6 @@ pub enum VfsError {
 pub enum InstallError {
     #[error("VFS error while validating install: {0}")]
     Vfs(#[from] VfsError),
-
     // Plan 02-03 additions (Wave 2):
     //
     // #[error(...)] NotFound { tried: String, config_path: String },
