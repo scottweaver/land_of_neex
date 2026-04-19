@@ -114,3 +114,51 @@ jobs:
             exit 1
           fi
           echo "OK: no WoX asset bytes tracked in git."
+
+      # Step 7 (Phase 2 Plan 02-04, INST-04/INST-05): VFS bypass guardrail.
+      #
+      # All WoX asset I/O must route through `wox_install::vfs::VfsLayer`.
+      # Raw filesystem calls in `crates/wox-*/src/**/*.rs` fail CI unless the
+      # file is on the allowlist below.
+      #
+      # Pattern rationale (per .planning/phases/02-install-detection-cc-archive-decoding/02-RESEARCH.md §6):
+      #   std::fs::File::open          — raw file opening (the primary ban)
+      #   std::fs::read(_to_string|_dir)? — one-shot convenience wrappers (all three variants)
+      #   tokio::fs::                  — future-proof against async fs use
+      #
+      # Intentionally NOT banned (per RESEARCH §6.4): Path::exists (probe-only),
+      # include_bytes! (compile-time), methods on already-opened readers.
+      #
+      # Allowlist (paths exempted from the ban):
+      #   crates/wox-install/src/vfs.rs       — THE VFS itself (Plan 02-02)
+      #   crates/wox-install/src/resolve.rs   — config.toml parse (Plan 02-03)
+      #
+      # Test files under crates/wox-*/tests/**/*.rs are auto-excluded by the
+      # `src/**/*.rs` scope; no additional allowlist needed there.
+      #
+      # If a future plan needs a new allowlist entry, justify it in that plan's
+      # threat_model section and extend the `grep -vE` alternation below.
+      - name: VFS bypass guardrail (no raw fs in wox-* source)
+        run: |
+          set -eo pipefail
+          echo "Scanning wox-* crates for raw fs access outside VFS..."
+          FORBIDDEN='std::fs::File::open|std::fs::read(_to_string|_dir)?\b|tokio::fs::'
+          ALLOWLIST='^(crates/wox-install/src/vfs\.rs|crates/wox-install/src/resolve\.rs)$'
+          # Collect src-scope wox-* .rs files that are NOT allowlisted, then grep.
+          # `git ls-files` gives tracked-files-only (matches D-10 discipline).
+          # `xargs -r` avoids spawning grep with empty stdin on clean workspaces.
+          MATCHES=$(git ls-files 'crates/wox-*/src/**/*.rs' \
+            | grep -vE "$ALLOWLIST" \
+            | xargs -r grep -nE "$FORBIDDEN" || true)
+          if [ -n "$MATCHES" ]; then
+            echo "::error::Raw filesystem access detected in wox-* crates."
+            echo "::error::All WoX asset I/O must go through VfsLayer (INST-04)."
+            echo "::error::Offending lines:"
+            echo "$MATCHES" | while IFS= read -r line; do
+              echo "::error::  $line"
+            done
+            echo "::error::Allowlist: crates/wox-install/src/vfs.rs + crates/wox-install/src/resolve.rs only."
+            echo "::error::If the new raw-fs use is legitimate, extend the ALLOWLIST regex in ci.yml with justification in the plan."
+            exit 1
+          fi
+          echo "OK: no raw fs access outside VfsLayer."
