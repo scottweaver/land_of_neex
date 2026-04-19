@@ -1,15 +1,20 @@
 //! Parse .CC archive files (TOC decryption, payload XOR, 16-bit filename hash) — Bevy-free.
 //!
-//! **Phase 1 stub.** Real implementation lands in a later phase — see
-//! `.planning/ROADMAP.md` for phase sequencing.
+//! Public surface: [`CcArchive`], [`CcArchiveError`]. Internal decoder modules
+//! (`hash`, `toc`, `payload`) are independently unit-tested per Phase 2 D-08.
 
-/// Phase 1 placeholder. Replaced when this crate's owning phase begins.
-pub fn placeholder() {}
+mod archive;
+mod error;
+pub mod hash;
+pub mod payload;
+pub mod toc;
 
-#[cfg(test)]
-mod tests {
-    #[test]
-    fn placeholder_compiles() {
-        super::placeholder();
-    }
-}
+pub use archive::CcArchive;
+pub use error::CcArchiveError;
+
+/// Synthetic-fixture builders for integration tests. Hidden from public rustdoc
+/// but always compiled — this removes the need for a `test-support` Cargo
+/// feature or a dev-dep self-reference hack to make it visible to
+/// `tests/*.rs` files.
+#[doc(hidden)]
+pub mod test_support;
