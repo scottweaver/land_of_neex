@@ -32,9 +32,8 @@ fn complete_install_case_variations_all_validate() {
     for (xeen_name, dark_name) in cases {
         let dir = make_install(&[xeen_name, dark_name]);
         let vfs = VfsLayer::build(dir.path()).unwrap();
-        validate_install(&vfs).unwrap_or_else(|e| {
-            panic!("case {xeen_name}+{dark_name} should validate; got {e}")
-        });
+        validate_install(&vfs)
+            .unwrap_or_else(|e| panic!("case {xeen_name}+{dark_name} should validate; got {e}"));
     }
 }
 

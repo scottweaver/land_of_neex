@@ -16,10 +16,10 @@
 //! [`validate_install`]: validate::validate_install
 
 pub mod detect;
+mod error;
 pub mod resolve;
 pub mod validate;
 pub mod vfs;
-mod error;
 
 pub use error::{InstallError, VfsError};
 pub use resolve::{InstallSource, ResolvedInstall};

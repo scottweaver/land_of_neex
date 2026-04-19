@@ -23,17 +23,12 @@ pub fn auto_scan_linux() -> Vec<PathBuf> {
     if let Some(home) = home_dir() {
         out.push(home.join("GOG Games/Might and Magic 4-5 - World of Xeen"));
         out.push(home.join("GOG Games/World of Xeen"));
-        out.push(
-            home.join(".wine/drive_c/GOG Games/Might and Magic 4-5 - World of Xeen"),
-        );
+        out.push(home.join(".wine/drive_c/GOG Games/Might and Magic 4-5 - World of Xeen"));
         // Bottles wildcard — bottle name is arbitrary per user; expand via walkdir.
-        let bottles_root =
-            home.join(".var/app/com.usebottles.bottles/data/bottles/bottles");
+        let bottles_root = home.join(".var/app/com.usebottles.bottles/data/bottles/bottles");
         out.extend(bottles_wildcard(&bottles_root));
         out.push(
-            home.join(
-                ".local/share/Steam/steamapps/common/Might and Magic 4-5 - World of Xeen",
-            ),
+            home.join(".local/share/Steam/steamapps/common/Might and Magic 4-5 - World of Xeen"),
         );
     }
     out.push(PathBuf::from("./WoX"));

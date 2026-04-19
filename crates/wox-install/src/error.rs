@@ -26,10 +26,7 @@ pub enum VfsError {
     },
 
     #[error("VFS rejected name {name:?}: {reason}")]
-    InvalidName {
-        name: String,
-        reason: &'static str,
-    },
+    InvalidName { name: String, reason: &'static str },
 }
 
 /// Errors raised by install detection / resolution / validation.
@@ -46,10 +43,7 @@ pub enum InstallError {
          WOX_PATH=<DIR> land-of-neex            (environment variable)\n  \
          [wox].path = \"<DIR>\" in config.toml  ({config_path})\n"
     )]
-    NotFound {
-        tried: String,
-        config_path: String,
-    },
+    NotFound { tried: String, config_path: String },
 
     #[error(
         "Install at {path:?} exists but is missing {missing}.\n\

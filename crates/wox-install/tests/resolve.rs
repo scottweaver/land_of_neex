@@ -30,7 +30,12 @@ fn precedence_cli_beats_env_beats_config_beats_scan() {
     let resolved = resolve_install(
         Some(cli_install.path().to_path_buf()),
         || Some(env_install.path().to_path_buf()),
-        || Ok(Some((PathBuf::from("/cfg"), config_install.path().to_path_buf()))),
+        || {
+            Ok(Some((
+                PathBuf::from("/cfg"),
+                config_install.path().to_path_buf(),
+            )))
+        },
         || vec![scan_install.path().to_path_buf()],
     )
     .expect("CLI must resolve");
@@ -48,7 +53,12 @@ fn env_wins_when_cli_absent() {
     let resolved = resolve_install(
         None,
         || Some(env_install.path().to_path_buf()),
-        || Ok(Some((PathBuf::from("/cfg"), config_install.path().to_path_buf()))),
+        || {
+            Ok(Some((
+                PathBuf::from("/cfg"),
+                config_install.path().to_path_buf(),
+            )))
+        },
         || vec![scan_install.path().to_path_buf()],
     )
     .unwrap();
@@ -65,7 +75,12 @@ fn config_wins_when_cli_and_env_absent() {
     let resolved = resolve_install(
         None,
         || None,
-        || Ok(Some((PathBuf::from("/cfg"), config_install.path().to_path_buf()))),
+        || {
+            Ok(Some((
+                PathBuf::from("/cfg"),
+                config_install.path().to_path_buf(),
+            )))
+        },
         || vec![scan_install.path().to_path_buf()],
     )
     .unwrap();
@@ -101,7 +116,7 @@ fn invalid_cli_path_is_override_invalid_not_fallthrough() {
         Some(invalid_path.clone()),
         || Some(env_install.path().to_path_buf()),
         || Ok(None),
-        || vec![],
+        Vec::new,
     )
     .expect_err("invalid CLI must error");
 
@@ -148,7 +163,7 @@ fn incomplete_install_at_cli_path_is_override_invalid() {
         Some(partial.path().to_path_buf()),
         || Some(env_install.path().to_path_buf()),
         || Ok(None),
-        || vec![],
+        Vec::new,
     )
     .expect_err("partial CLI install must fail, not fall through");
 
@@ -193,15 +208,14 @@ fn config_parse_error_surfaces_as_config_parse() {
         || None,
         || {
             let path = PathBuf::from("/tmp/fake-config.toml");
-            let bogus: toml::de::Error = toml::from_str::<toml::Value>("[[[")
-                .expect_err("synthetic invalid TOML")
-                .into();
+            let bogus: toml::de::Error =
+                toml::from_str::<toml::Value>("[[[").expect_err("synthetic invalid TOML");
             Err(InstallError::ConfigParse {
                 path,
                 source: bogus,
             })
         },
-        || vec![],
+        Vec::new,
     )
     .expect_err("malformed config");
 

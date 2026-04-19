@@ -9,7 +9,7 @@ use wox_install::{validate::validate_install, InstallError, VfsError, VfsLayer};
 #[test]
 fn auto_scan_returns_ordered_candidate_list() {
     let paths = auto_scan_linux();
-    assert!(paths.len() >= 1, "must include at least ./WoX");
+    assert!(!paths.is_empty(), "must include at least ./WoX");
     // Last entry is always the local fallback, regardless of HOME presence.
     assert_eq!(paths.last().unwrap(), &PathBuf::from("./WoX"));
 }
