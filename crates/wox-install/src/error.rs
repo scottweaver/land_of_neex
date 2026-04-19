@@ -29,24 +29,48 @@ pub enum VfsError {
     InvalidName { name: String, reason: &'static str },
 }
 
-/// Errors raised by install detection / resolution.
-///
-/// **Wave-1 skeleton:** only carries a `Vfs` pass-through variant. Plan 02-03
-/// (Wave 2) extends this enum with `NotFound`, `IncompleteInstall`, and
-/// `OverrideInvalid` variants once auto-scan + precedence resolver land.
+/// Errors raised by install detection / resolution / validation.
 #[derive(Debug, thiserror::Error)]
 pub enum InstallError {
     #[error("VFS error while validating install: {0}")]
     Vfs(#[from] VfsError),
-    // Plan 02-03 additions (Wave 2):
-    //
-    // #[error(...)] NotFound { tried: String, config_path: String },
-    // #[error(...)] IncompleteInstall { path: PathBuf, missing: String },
-    // #[error(...)] OverrideInvalid { source: String, path: PathBuf },
-    // #[error(...)] ConfigParse { path: PathBuf, source: toml::de::Error },
-    //
-    // Leaving them unlisted keeps Wave-1 compile surface tight while preserving
-    // the enum ABI shape (Plan 02-03 only appends, never removes).
+
+    #[error(
+        "No World of Xeen installation found.\n\n\
+         Tried these paths:\n{tried}\n\n\
+         Point Land of Neex at your install via one of:\n  \
+         --wox-path <DIR>                       (CLI flag)\n  \
+         WOX_PATH=<DIR> land-of-neex            (environment variable)\n  \
+         [wox].path = \"<DIR>\" in config.toml  ({config_path})\n"
+    )]
+    NotFound { tried: String, config_path: String },
+
+    #[error(
+        "Install at {path:?} exists but is missing {missing}.\n\
+         Both XEEN.CC and DARK.CC must be present (case-insensitive)."
+    )]
+    IncompleteInstall {
+        path: PathBuf,
+        /// The missing filename, e.g. "DARK.CC".
+        missing: String,
+    },
+
+    #[error(
+        "Override path (from {label}) is invalid: {path:?}.\n\
+         Check the path exists and points at a directory containing XEEN.CC + DARK.CC."
+    )]
+    OverrideInvalid {
+        /// One of "CLI", "environment", "config".
+        label: String,
+        path: PathBuf,
+    },
+
+    #[error("Failed to parse config file {path:?}: {source}")]
+    ConfigParse {
+        path: PathBuf,
+        #[source]
+        source: toml::de::Error,
+    },
 }
 
 #[cfg(test)]
@@ -55,8 +79,6 @@ mod tests {
 
     #[test]
     fn vfs_error_implements_std_error() {
-        // Compile-time proof that VfsError is a well-formed std::error::Error,
-        // which thiserror guarantees but worth locking with a test.
         fn assert_is_error<E: std::error::Error>() {}
         assert_is_error::<VfsError>();
         assert_is_error::<InstallError>();
@@ -83,6 +105,30 @@ mod tests {
         };
         let msg = format!("{err}");
         assert!(msg.contains("xeen.cc"));
-        assert!(msg.contains("XEEN.CC") || msg.contains("/tmp/XEEN.CC"));
+        assert!(msg.contains("/tmp/XEEN.CC") || msg.contains("XEEN.CC"));
+    }
+
+    #[test]
+    fn not_found_message_mentions_all_three_overrides() {
+        let err = InstallError::NotFound {
+            tried: "  /tmp/a\n  /tmp/b".into(),
+            config_path: "/home/user/.config/land-of-neex/config.toml".into(),
+        };
+        let msg = format!("{err}");
+        assert!(msg.contains("--wox-path"), "missing CLI hint: {msg}");
+        assert!(msg.contains("WOX_PATH"), "missing env hint: {msg}");
+        assert!(msg.contains("config.toml"), "missing config hint: {msg}");
+        assert!(msg.contains("/home/user/.config/land-of-neex/config.toml"));
+    }
+
+    #[test]
+    fn incomplete_install_message_names_missing_file() {
+        let err = InstallError::IncompleteInstall {
+            path: PathBuf::from("/home/u/Games/WoX"),
+            missing: "DARK.CC".into(),
+        };
+        let msg = format!("{err}");
+        assert!(msg.contains("DARK.CC"));
+        assert!(msg.contains("/home/u/Games/WoX"));
     }
 }

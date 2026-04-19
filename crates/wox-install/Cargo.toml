@@ -10,6 +10,12 @@ description = "Detect and validate a World of Xeen install (GOG/CD/user override
 
 [dependencies]
 thiserror = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+directories = { workspace = true }
+walkdir = { workspace = true }
+tracing = { workspace = true }
+clap = { workspace = true }
 
 [dev-dependencies]
 tempfile = "3"
