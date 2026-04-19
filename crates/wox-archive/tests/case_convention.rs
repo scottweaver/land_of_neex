@@ -30,9 +30,7 @@ fn should_run_spike() -> bool {
 #[test]
 fn upper_or_lower_matches_toc() {
     if !should_run_spike() {
-        eprintln!(
-            "skipping: set LON_RUN_GOLDEN=1 with ./WoX/XEEN.CC present to run the spike"
-        );
+        eprintln!("skipping: set LON_RUN_GOLDEN=1 with ./WoX/XEEN.CC present to run the spike");
         return;
     }
     let path = std::path::PathBuf::from("./WoX/XEEN.CC");
@@ -92,8 +90,6 @@ fn upper_or_lower_matches_toc() {
              uppercase filenames)"
         );
     } else {
-        eprintln!(
-            "CASE CONVENTION LOCKED: LOWERCASE hashing (matches D-06 default assumption)"
-        );
+        eprintln!("CASE CONVENTION LOCKED: LOWERCASE hashing (matches D-06 default assumption)");
     }
 }

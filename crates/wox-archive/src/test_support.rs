@@ -46,7 +46,10 @@ pub fn build_synthetic_cc(entries: &[(&str, &[u8])]) -> Vec<u8> {
     let mut payloads_total: u64 = 0;
     for (_, bytes) in entries {
         let abs = header_len + toc_len + payloads_total;
-        assert!(abs <= 0x00FF_FFFF, "synthetic archive exceeds 24-bit offset cap");
+        assert!(
+            abs <= 0x00FF_FFFF,
+            "synthetic archive exceeds 24-bit offset cap"
+        );
         abs_offsets.push(abs as u32);
         let len = u16::try_from(bytes.len()).expect("payload exceeds 16-bit length cap");
         payloads_total += len as u64;

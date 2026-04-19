@@ -3,11 +3,11 @@
 //! Public surface: [`CcArchive`], [`CcArchiveError`]. Internal decoder modules
 //! (`hash`, `toc`, `payload`) are independently unit-tested per Phase 2 D-08.
 
-pub mod hash;
-pub mod toc;
-pub mod payload;
 mod archive;
 mod error;
+pub mod hash;
+pub mod payload;
+pub mod toc;
 
 pub use archive::CcArchive;
 pub use error::CcArchiveError;

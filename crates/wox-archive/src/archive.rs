@@ -129,21 +129,20 @@ impl CcArchive {
         };
 
         // Convert absolute offset to payload-region-relative offset.
-        let rel_start = (entry.offset as u64)
-            .checked_sub(self.payload_base)
-            .ok_or(CcArchiveError::OffsetBeforePayloadRegion {
+        let rel_start = (entry.offset as u64).checked_sub(self.payload_base).ok_or(
+            CcArchiveError::OffsetBeforePayloadRegion {
                 offset: entry.offset,
-            })? as usize;
+            },
+        )? as usize;
         let rel_end = rel_start + entry.length as usize;
 
-        let slice = self
-            .payload_region
-            .get(rel_start..rel_end)
-            .ok_or(CcArchiveError::EntryOutOfBounds {
+        let slice = self.payload_region.get(rel_start..rel_end).ok_or(
+            CcArchiveError::EntryOutOfBounds {
                 offset: entry.offset,
                 length: entry.length,
                 payload_len: self.payload_region.len(),
-            })?;
+            },
+        )?;
 
         // Decrypt into a fresh Vec (D-04: Vec<u8> eager-decrypt).
         let mut buf = slice.to_vec();
