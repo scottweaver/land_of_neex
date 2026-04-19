@@ -984,7 +984,7 @@ Nyquist validation is ENABLED (config.json has no `workflow.nyquist_validation: 
 - [ ] `.github/workflows/ci.yml` step 7 — VFS bypass guardrail
 - [ ] Workspace `Cargo.toml` `[workspace.dependencies]`: add `clap = { version = "4.5", features = ["derive"] }` + `serde_json = "1"` for golden manifest + `sha2 = "0.10"` for golden hashing
 
-## 12. Open Questions / Blockers
+## 12. Open Questions / Blockers (RESOLVED)
 
 ### Q1: INTRO.CC Encryption — Spec vs Pitfall Note Conflict
 
