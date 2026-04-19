@@ -14,6 +14,12 @@ path = "src/main.rs"
 
 [dependencies]
 bevy = { workspace = true }
+wox-install = { path = "../../crates/wox-install" }
+wox-archive = { path = "../../crates/wox-archive" }
+clap = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
 
 [features]
 # Opt-in fast rebuilds via Bevy dynamic_linking (per D-13, STACK.md §Dev Tools).
