@@ -9,3 +9,12 @@ authors.workspace = true
 description = "Parse .CC archive files (TOC decryption, payload XOR, 16-bit filename hash) — Bevy-free."
 
 [dependencies]
+binrw = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+sha2 = "0.10"
+serde_json = "1"
+serde = { workspace = true }
+tempfile = "3"
